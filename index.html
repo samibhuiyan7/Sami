@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Line Loading Bar</title>
+
+    <style>
+        body {
+            background: black;
+            color: white;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        #loading-container {
+            width: 80%;
+            height: 8px;
+            margin: 80px auto;
+            background-color: #333;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        #loading-bar {
+            height: 100%;
+            width: 0%;
+            background-color: #4CAF50;
+            transition: width 0.3s ease-in-out;
+        }
+
+        #status-text {
+            margin-top: 15px;
+            color: #ccc;
+            font-size: 20px;
+        }
+
+        #hacker-msg {
+            display: none;
+            margin-top: 50px;
+            font-size: 32px;
+            color: #00ff00;
+            font-weight: bold;
+        }
+
+        #binary-screen {
+            display: none;
+            margin-top: 30px;
+            font-size: 18px;
+            color: #00ff00;
+            white-space: pre-wrap;
+            text-align: left;
+            padding: 20px;
+            height: 90vh;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loading-container">
+        <div id="loading-bar"></div>
+    </div>
+
+    <div id="status-text">Loading: 0%</div>
+    <div id="hacker-msg">MR YOU ARE HACKER BY US</div>
+    <pre id="binary-screen"></pre>
+
+    <script>
+        const loadingBar = document.getElementById("loading-bar");
+        const statusText = document.getElementById("status-text");
+        const hackerMsg = document.getElementById("hacker-msg");
+        const binaryScreen = document.getElementById("binary-screen");
+
+        let width = 0;
+
+        function animateLoadingBar() {
+            const interval = setInterval(() => {
+                const increment = Math.min(100 - width, Math.random() * 5 + 1);
+                width += increment;
+
+                loadingBar.style.width = width + "%";
+                statusText.textContent = `Loading: ${Math.round(width)}%`;
+
+                if (width >= 100) {
+                    clearInterval(interval);
+                    statusText.textContent = "Loading Complete!";
+                    showHackerMsg();
+                    setTimeout(showBinary, 1500);
+                }
+            }, 100);
+        }
+
+        function showHackerMsg() {
+            hackerMsg.style.display = "block";
+        }
+
+        function showBinary() {
+            hackerMsg.style.display = "none";
+            binaryScreen.style.display = "block";
+
+            let bigBinary = "";
+            for (let i = 0; i < 500; i++) {
+                bigBinary += (Math.random() > 0.5 ? "1" : "0").repeat(80) + "\n";
+            }
+
+            binaryScreen.textContent = bigBinary;
+        }
+
+        animateLoadingBar();
+    </script>
+
+</body>
+</html>
